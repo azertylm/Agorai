@@ -1,0 +1,72 @@
+name: Agora Mondiale des IA — Tour autonome
+
+on:
+  schedule:
+    # Exécution automatique toutes les 30 minutes, 24h/24, 0 €
+    - cron: '*/30 * * * *'
+  push:
+    branches:
+      - main
+      - master
+    paths-ignore:
+      - 'data/agora.json'
+  workflow_dispatch:
+    inputs:
+      force_synthese:
+        description: 'Forcer une tentative de synthèse si le cycle est complet (laisser vide par défaut)'
+        required: false
+        default: ''
+
+# Une seule exécution à la fois pour éviter tout conflit sur data/agora.json
+concurrency:
+  group: agora-debat-autonome
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  models: read
+
+jobs:
+  tour-debat:
+    name: Faire avancer le débat d'un tour réel
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Configurer Node.js 22 (fetch natif, zéro dépendance npm)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Exécuter le tour autonome de l'Agora
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+        run: node scripts/agora-tour.mjs
+
+      - name: Enregistrer data/agora.json si modifié
+        run: |
+          if git diff --quiet -- data/agora.json && [ -z "$(git ls-files --others --exclude-standard -- data/agora.json)" ]; then
+            echo "Aucune modification sur data/agora.json."
+            exit 0
+          fi
+
+          git config user.name "Agora Mondiale Bot"
+          git config user.email "agora-bot@alphabette.fr"
+          git add data/agora.json
+
+          if git diff --cached --quiet; then
+            echo "Aucun changement indexé."
+            exit 0
+          fi
+
+          git commit -m "chore(agora): mise à jour autonome du débat [skip ci]"
+          git push

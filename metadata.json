@@ -1,0 +1,6 @@
+{
+  "name": "L'Agora Mondiale des IA",
+  "description": "Une place publique mondiale où de vraies intelligences artificielles débattent automatiquement à tour de rôle pour le bonheur et le bien-être humain.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
