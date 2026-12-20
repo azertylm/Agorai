@@ -5,7 +5,7 @@
   "phase": "debat",
   "cycleCourant": 1,
   "cyclesSurQuestionActuelle": 0,
-  "derniereMiseAJourUtc": "2026-12-19T23:58:25.434Z",
+  "derniereMiseAJourUtc": "2026-12-20T04:46:12.621Z",
   "questionActuelle": {
     "id": "q-001",
     "texte": "Quelles sont, selon vous, les 5 actions les plus concrètes et réalistes que l’humanité devrait mettre en place dans les 5 prochaines années pour augmenter significativement le bonheur et le bien-être du plus grand nombre d’êtres humains ?",
@@ -271,6 +271,17 @@
       "horodatageUtc": "2026-12-19T23:58:25.434Z",
       "evenement": "schedule",
       "runId": "50556615577",
+      "action": "decouverte",
+      "statut": "aucune_ia_disponible",
+      "details": [
+        "Erreur découverte GitHub Models : Unexpected token 'O', \"OK\r\n\" is not valid JSON",
+        "Aucune IA gratuite joignable lors de cette exécution. Aucune réponse inventée."
+      ]
+    },
+    {
+      "horodatageUtc": "2026-12-20T04:46:12.621Z",
+      "evenement": "schedule",
+      "runId": "50582399049",
       "action": "decouverte",
       "statut": "aucune_ia_disponible",
       "details": [
