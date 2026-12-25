@@ -5,7 +5,7 @@
   "phase": "debat",
   "cycleCourant": 1,
   "cyclesSurQuestionActuelle": 0,
-  "derniereMiseAJourUtc": "2026-12-24T22:41:55.686Z",
+  "derniereMiseAJourUtc": "2026-12-25T02:57:35.844Z",
   "questionActuelle": {
     "id": "q-001",
     "texte": "Quelles sont, selon vous, les 5 actions les plus concrètes et réalistes que l’humanité devrait mettre en place dans les 5 prochaines années pour augmenter significativement le bonheur et le bien-être du plus grand nombre d’êtres humains ?",
@@ -25,17 +25,6 @@
   "interventions": [],
   "syntheses": [],
   "journalExecutions": [
-    {
-      "horodatageUtc": "2026-12-14T09:06:57.902Z",
-      "evenement": "schedule",
-      "runId": "49250733135",
-      "action": "decouverte",
-      "statut": "aucune_ia_disponible",
-      "details": [
-        "Erreur découverte GitHub Models : Unexpected token 'O', \"OK\r\n\" is not valid JSON",
-        "Aucune IA gratuite joignable lors de cette exécution. Aucune réponse inventée."
-      ]
-    },
     {
       "horodatageUtc": "2026-12-15T06:58:36.651Z",
       "evenement": "schedule",
@@ -458,6 +447,17 @@
       "horodatageUtc": "2026-12-24T22:41:55.686Z",
       "evenement": "schedule",
       "runId": "51680190307",
+      "action": "decouverte",
+      "statut": "aucune_ia_disponible",
+      "details": [
+        "Erreur découverte GitHub Models : Unexpected token 'O', \"OK\r\n\" is not valid JSON",
+        "Aucune IA gratuite joignable lors de cette exécution. Aucune réponse inventée."
+      ]
+    },
+    {
+      "horodatageUtc": "2026-12-25T02:57:35.844Z",
+      "evenement": "schedule",
+      "runId": "51713179933",
       "action": "decouverte",
       "statut": "aucune_ia_disponible",
       "details": [
